@@ -720,6 +720,34 @@ html:root[data-tstyle="futur"] select option{background:#0B1124;color:#E8EDFF}
 .pdfbar i{display:block;height:100%;background:linear-gradient(90deg,var(--copper),var(--ok));transition:width .4s}
 .acrow.pdfcur{border-color:var(--copper);box-shadow:0 0 0 2px color-mix(in srgb,var(--copper) 35%,transparent)}
 label.acrow input[type=checkbox]{flex:none}
+.mzai{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--copper) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--copper) 35%,var(--line));margin-bottom:14px}
+.mzai small{display:block;color:var(--muted);margin-top:2px}.mzbrain{font-size:1.6rem}
+.mzlist,.mzask .list,.mzday .list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.mzitem{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px}
+.mzitem .grow{flex:1 1 150px;min-width:0}.mzitem .t{font-weight:700}
+.mztime{display:flex;flex-direction:column;font-weight:800;font-family:var(--head,inherit);min-width:52px;line-height:1.15}
+.mztime small{font-weight:500;color:var(--muted);font-size:.82rem}.mztime em{font-style:normal;font-size:.75rem;color:var(--muted);font-weight:600}
+.mzkind{display:inline-block;font-size:.8rem;font-weight:600;color:var(--muted);margin-left:4px}
+.mzbtns{display:flex;gap:6px;flex-wrap:wrap}.mzsm{min-height:44px;padding:8px 14px}
+.mzst{font-weight:700;font-size:.9rem;margin-top:4px}.mzst.ok{color:var(--grade-good)}.mzst.no{color:var(--muted)}
+.mzitem.is-done{opacity:.85}.mzitem.is-done .t{text-decoration:line-through;text-decoration-thickness:1px}
+.mzdays{display:flex;flex-direction:column;gap:6px}
+.mzday{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel)}
+.mzday summary{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;cursor:pointer;min-height:48px}
+.mzday .mzsum{margin-left:auto;font-size:.9rem;color:var(--muted)}.mzday .list{padding:0 10px 10px}
+.mzlearn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.mzstat{background:var(--soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px}
+.mzstat b{display:block;font-size:1.15rem}.mzstat span{color:var(--muted);font-size:.85rem}
+.mzbars{display:flex;gap:6px;align-items:flex-end;height:130px;padding:6px 0;margin-top:6px}
+.mzbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.mzbar i{display:block;width:100%;max-width:34px;background:var(--copper);border-radius:6px 6px 2px 2px;min-height:4px}
+.mzbar b{font-size:.72rem}.mzbar span{font-size:.75rem;color:var(--muted)}
+.mzchk{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.mzrest{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 12px;display:flex;flex-wrap:wrap;gap:0 14px}
+.mzrest legend{font-weight:600;padding:0 4px}
+.mzwarn{margin-top:10px}
+.mzcard{border-left:4px solid var(--copper)}
+.mzset summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1084,7 +1112,7 @@ function renderTrace(){
 
 /* ================= Rendu ================= */
 let tab='today';
-var TAB_TITLES={org:'Organisation',cours:'Mes cours',learn:'Étudier',train:'Entraînement',study:'Révisions',notes:'Notes',year:'Mon année',ai:'Assistant IA',week:'Emploi du temps',help:'Aide et astuces',acad:'Académie',grow:'Grandir'};
+var TAB_TITLES={org:'Organisation',cours:'Mes cours',learn:'Étudier',train:'Entraînement',study:'Révisions',notes:'Notes',year:'Mon année',ai:'Assistant IA',week:'Emploi du temps',help:'Aide et astuces',acad:'Académie',grow:'Grandir',maison:'Planning maison'};
 function renderCore(){
   if(typeof applyTheme==='function')applyTheme();
   const onb=state.settings.onboarded===false;
@@ -1093,7 +1121,7 @@ function renderCore(){
     if(typeof paintNav==='function')paintNav();document.getElementById('main').innerHTML=(typeof stateReady==='undefined'||stateReady)?vOnboard():'<p class="empty" style="text-align:center;padding:40px">Chargement…</p>';return}
   renderTrace();
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
-  document.getElementById('main').innerHTML=({help:vHelp,train:vTrain,settings:vSettings,today:vToday,org:vOrg,cours:vCours,learn:vLearn,week:vWeek,study:vStudy,notes:vNotes,year:vYear,ai:vAI,labo:vLabo,nlm:vNlm,qj:vQj,jeux:vJeux,acad:vAcad,grow:vGrow})[tab]();
+  document.getElementById('main').innerHTML=({help:vHelp,train:vTrain,settings:vSettings,today:vToday,org:vOrg,cours:vCours,learn:vLearn,week:vWeek,study:vStudy,notes:vNotes,year:vYear,ai:vAI,labo:vLabo,nlm:vNlm,qj:vQj,jeux:vJeux,acad:vAcad,grow:vGrow,maison:vMaison})[tab]();
   if(typeof afterRender==='function')afterRender();
   if(typeof paintNav==='function')paintNav();
   if(tab==='today')paintPomo();
@@ -1966,7 +1994,7 @@ main.addEventListener('click',async e=>{
 });
 
 /* ================= Protection des données (comme BYLI) ================= */
-const APP_VERSION='5.2.0';
+const APP_VERSION='5.3.0';
 const BK_KEY='mon-annee-bt-backup';
 const bkCfg=()=>{try{return JSON.parse(localStorage.getItem(BK_KEY))||{}}catch(e){return{}}};
 const setBk=patch=>{const c=Object.assign(bkCfg(),patch);localStorage.setItem(BK_KEY,JSON.stringify(c));return c};
@@ -2924,7 +2952,7 @@ function vNow(){
 /* ================= Navigation : barre du bas + menu ☰ regroupé ================= */
 const NAV_GROUPS=[
   ['Mon quotidien',[['today','🏠',"Aujourd'hui"],['org','🧭','Organisation'],['week','🕐','Emploi du temps'],['study','📖','Révisions']]],
-  ['Apprendre',[['cours','📚','Mes cours'],['learn','🧑‍🏫','Étudier avec l\'IA'],['train','🏋️','Entraînement'],['labo','📐',"Labo d'électronique"],['nlm','🎧','NotebookLM : vidéo et podcast'],['jeux','🎮','Jeux avec Volt'],['acad','🎓','Académie : cours, simulations, code'],['grow','🎯','Grandir : argent, habitudes, avenir'],['ai','🤖','Assistant IA']]],
+  ['Apprendre',[['cours','📚','Mes cours'],['learn','🧑‍🏫','Étudier avec l\'IA'],['train','🏋️','Entraînement'],['labo','📐',"Labo d'électronique"],['nlm','🎧','NotebookLM : vidéo et podcast'],['jeux','🎮','Jeux avec Volt'],['acad','🎓','Académie : cours, simulations, code'],['maison','🏠','Planning maison (IA locale)'],['grow','🎯','Grandir : argent, habitudes, avenir'],['ai','🤖','Assistant IA']]],
   ['Mes résultats',[['notes','📊','Notes /20'],['year','🗓️','Mon année']]]
 ];
 const NAV_BOTTOM=[['today','🏠','Aujourd\'hui'],['cours','📚','Cours'],['learn','🧑‍🏫','Étudier'],['ai','🤖','Assistant']];
@@ -3046,6 +3074,7 @@ function vHelp(){
     ["Comment revenir à l'écran d'avant ?","Touche la flèche ← en haut à gauche (elle est sur tous les écrans qui s'ouvrent depuis le menu ☰ ou depuis Aujourd'hui), ou utilise le bouton Retour de ton téléphone. Les deux font la même chose : ils reviennent d'un pas, et ne quittent jamais l'appli sans te le dire. Le menu ☰ se ferme avec sa croix, en touchant à côté, ou avec Retour."],
     ["Pourquoi « Je maîtrise » ne rapporte plus de points quand je reclique ?","Pour qu'on ne puisse pas gagner des points en cliquant sans réviser : un cours rapporte ses 10 minutes d'étude (20 points) une seule fois par jour. Si tu t'es trompé, tu peux corriger ta réponse (Difficile ou Je maîtrise) : la date de la prochaine révision est recalculée, sans point en plus. Le lendemain, tu peux réviser le cours de nouveau et regagner des points."],
     ["Où sont les cours d'électronique tout prêts et les simulations ?","Menu ☰ → Académie (ou Étudier → Académie). Tu y trouves 19 cours prêts, même sans Internet (composants, AOP, logique, microcontrôleurs, capteurs, actionneurs, alimentation), chacun avec ses formules et un test noté, 5 simulations à manipuler, et la programmation dans n'importe quel langage : leçon, exercice corrigé et noté par l'IA, quiz. « Ajouter à mes cours » copie un cours de l'Académie dans Mes cours pour le réviser avec toutes les méthodes."],
+    ["Comment marche le Planning maison ?","Menu ☰ → Planning maison. Il prépare ton travail à la maison sur 7 jours à partir de ton emploi du temps de l'école, de tes devoirs, de tes contrôles et des cours à revoir. Après chaque séance, touche « Fait » ou « Pas fait » : une petite IA, entraînée sur ton téléphone sans Internet, apprend tes meilleures heures, la durée que tu tiens et ta charge par soir, puis réorganise le planning. Tu peux tout régler (heure du coucher, repas, jours de repos, activités fixes) et effacer ce qu'elle a appris."],
     ["🎨 Changer les couleurs ?","⚙️ en haut à droite → Apparence : thèmes, couleurs, fond, image, ou « Créer mon style avec l'IA »."],
     ["📤 Partager avec des amis ?","☰ → Partager l'appli : lien, WhatsApp ou QR code. Chaque ami a ses propres données."],
     ["🛡️ Ne pas perdre ses données ?",IS_APK?"☰ → Sauvegarde : active la sauvegarde cloud (Firebase) et fais « Télécharger une sauvegarde » avant une mise à jour. Installe toujours la nouvelle version par-dessus, sans désinstaller.":"Tes données sont enregistrées sur ton compte Claude automatiquement."]
@@ -4564,7 +4593,7 @@ document.addEventListener('submit',e=>{if(!e.target.dataset||e.target.dataset.fo
   if(document.readyState==='complete')go();else addEventListener('load',go);
   setTimeout(hide,3500)})();
 /* --- raccourcis : index.html#labo, #cours, #assistant… --- */
-(()=>{const m={today:'today',aujourdhui:'today',cours:'cours',etudier:'learn',assistant:'ai',labo:'labo',notebooklm:'nlm',jeux:'jeux',academie:'acad',grandir:'grow',quiz:'qj',notes:'notes',semaine:'week',organisation:'org',annee:'year',entrainement:'train',reglages:'settings',aide:'help'};
+(()=>{const m={today:'today',aujourdhui:'today',cours:'cours',etudier:'learn',assistant:'ai',labo:'labo',notebooklm:'nlm',jeux:'jeux',academie:'acad',grandir:'grow',maison:'maison',planning:'maison',quiz:'qj',notes:'notes',semaine:'week',organisation:'org',annee:'year',entrainement:'train',reglages:'settings',aide:'help'};
   const h=(location.hash||'').slice(1).toLowerCase();if(m[h]&&state.settings.onboarded!==false){tab=m[h];if(tab==='settings')settingsPage=''}})();
 /* --- taille du texte --- */
 const TEXT_SIZES=[['small','A−',.92],['normal','A',1],['large','A+',1.12],['xlarge','A++',1.25]];
@@ -4992,7 +5021,7 @@ function openZoomFrom(el){
 
 /* ================= Reprendre là où tu étais : écran, cours en cours d'écriture, défilement ================= */
 var hashRoute=(location.hash||'').length>1;   /* raccourci du type #labo : lu une seule fois au démarrage */
-const NAV_KEY='mon-annee-bt-nav',NAV_TABS=['today','org','cours','learn','train','labo','ai','notes','year','week','help','settings','nlm','qj','jeux','acad','grow'];
+const NAV_KEY='mon-annee-bt-nav',NAV_TABS=['today','org','cours','learn','train','labo','ai','notes','year','week','help','settings','nlm','qj','jeux','acad','grow','maison'];
 var draftStored=false,persistT=null,pendingNav=null,navRestored=false;
 function persistDraft(){
   clearTimeout(persistT);if(!draft)return;
@@ -5461,7 +5490,7 @@ badges=function(){
 TAB_TITLES.jeux='Jeux avec Volt';
 
 /* ================= Retour : une flèche sur chaque écran qui n'est pas un onglet principal ================= */
-const SECONDARY=['org','train','labo','notes','year','week','help','nlm','qj','jeux','acad','grow'];
+const SECONDARY=['org','train','labo','notes','year','week','help','nlm','qj','jeux','acad','grow','maison'];
 const needsBackArrow=()=>state.settings.onboarded!==false&&(SECONDARY.includes(tab)||(tab==='cours'&&cv.mode!=='list'));
 function paintBackArrow(){
   const hl=document.getElementById('hello');if(!hl)return;
@@ -6640,6 +6669,173 @@ render=function(){_render53();if(tab==='cours'&&cv.mode==='list'&&!document.getE
 const _render54=render;
 render=function(){_render54();if(tab==='acad'&&ac.view==='ch'){const c=acCh(ac.id);if(c&&c.dom==='dp'){const e=[...document.querySelectorAll('header span')].find(x=>x.children.length===0&&x.textContent.trim()==='Académie');if(e)e.textContent='Grandir'}}};
 
+
+/* ================= Planning maison + IA locale qui apprend tes habitudes (tout sur le téléphone) ================= */
+const MZ=()=>{if(!state.maison||typeof state.maison!=='object')state.maison={};const z=state.maison;
+  z.cfg=Object.assign({from:'auto',bed:'22:00',dinS:'19:30',dinE:'20:15',rest:[],len:'auto',cap:'auto',adapt:true,forget:''},z.cfg||{});
+  if(!Array.isArray(z.busy))z.busy=[];if(!Array.isArray(z.unplaced))z.unplaced=[];return z};
+const hm=s=>{const [h,m]=String(s||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
+const fmtHM=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+const MZ_KINDS={devoir:['📝','Devoir'],controle:['🎯','Contrôle'],revoir:['🔁','À revoir'],preparer:['📖','Préparer'],revision:['💪','Renforcer']};
+const MZ_LENS=[25,30,40,50];
+/* ---------- l'IA locale : régression logistique entraînée sur l'appareil ---------- */
+const MZ_F=['biais','avant 17 h','17 h','18 h','19 h','20 h','21 h','22 h et +','lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche','25 min ou moins','30 min','40 min','50 min ou plus','devoir','contrôle','à revoir','préparer','renforcer','1re séance du soir','2e séance','3e séance et +'];
+const MZ_W0=(()=>{const w=new Array(MZ_F.length).fill(0);const set=(n,v)=>w[MZ_F.indexOf(n)]=v;
+  set('biais',.4);set('avant 17 h',-.2);set('17 h',.3);set('18 h',.5);set('19 h',.2);set('20 h',.4);set('21 h',.1);set('22 h et +',-.8);
+  set('samedi',-.1);set('dimanche',-.2);set('25 min ou moins',.4);set('30 min',.3);set('40 min',-.2);set('50 min ou plus',-.6);
+  set('devoir',.3);set('contrôle',.2);set('3e séance et +',-.4);return w})();
+function mzX(dow,startMin,L,kind,ord){const x=new Array(MZ_F.length).fill(0);x[0]=1;const h=Math.floor(startMin/60);
+  x[h<17?1:h>=22?7:h-15]=1;x[8+dow]=1;x[L<=25?15:L<=30?16:L<=40?17:18]=1;
+  x[19+Math.max(0,['devoir','controle','revoir','preparer','revision'].indexOf(kind))]=1;x[24+Math.min(2,Math.max(0,(ord||1)-1))]=1;return x}
+const mzSig=z=>1/(1+Math.exp(-z));
+const mzP=(w,x)=>mzSig(x.reduce((a,v,i)=>a+v*w[i],0));
+/* exemples : séances « auto » passées dont tu as dit Fait ou Pas fait */
+function mzExamples(){const z=MZ(),t=iso(today()),now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  return state.sessions.filter(s=>s.auto&&s.start&&(s.done||s.skip)&&(!z.cfg.forget||s.date>=z.cfg.forget)).map(s=>{
+    const d=parse(s.date),age=Math.max(0,Math.round((today()-d)/864e5));
+    return{x:mzX(dayIdx(d),hm(s.start),+s.dur||30,s.kind,s.ord),y:s.done?1:0,wt:Math.pow(.98,age),date:s.date,min:s.done?(+s.dur||0):0,dur:+s.dur||30}})}
+function mzFit(ex,iters=500){const w=MZ_W0.slice(),lam=1,lr=1;if(!ex.length)return w;
+  for(let it=0;it<iters;it++){const g=new Array(w.length).fill(0);let W=lam;
+    for(const e of ex){const p=mzP(w,e.x),d=(p-e.y)*e.wt;W+=e.wt;for(let i=0;i<w.length;i++)if(e.x[i])g[i]+=d*e.x[i]}
+    for(let i=0;i<w.length;i++)w[i]-=lr*(g[i]+lam*(w[i]-MZ_W0[i]))/W}
+  return w}
+let mzModelCache=null;
+function mzModel(){const z=MZ(),ex=mzExamples(),key=ex.length+'|'+ex.reduce((a,e)=>a+e.y,0)+'|'+(ex[ex.length-1]||{}).date+'|'+z.cfg.adapt+'|'+z.cfg.forget;
+  if(mzModelCache&&mzModelCache.key===key)return mzModelCache;
+  const w=z.cfg.adapt?mzFit(ex):MZ_W0.slice();
+  let acc=null;if(ex.length>=12){let ok=0;for(let k=0;k<4;k++){const tr=ex.filter((_,i)=>i%4!==k),te=ex.filter((_,i)=>i%4===k);const wk=mzFit(tr,150);te.forEach(e=>{if((mzP(wk,e.x)>=.5?1:0)===e.y)ok++})}acc=ok/ex.length}
+  /* charge par soir apprise : moyenne des minutes faites les jours où tu as répondu */
+  const byDay={};ex.forEach(e=>{byDay[e.date]=(byDay[e.date]||0)+e.min});const days=Object.keys(byDay).sort().slice(-14),vals=days.map(d=>byDay[d]);
+  const rate=ex.length?ex.reduce((a,e)=>a+e.y,0)/ex.length:null;
+  let cap=null;if(vals.length>=5){const avg=vals.reduce((a,v)=>a+v,0)/vals.length;cap=Math.max(30,Math.min(180,Math.round(avg*(rate>.85?1.25:1.1)/5)*5))}
+  mzModelCache={key,w,n:ex.length,acc,cap,rate,days:vals.length};return mzModelCache}
+function mzLen(M){const z=MZ();if(z.cfg.len!=='auto')return +z.cfg.len;let best=30,bv=-1;
+  for(const L of MZ_LENS){let v=0;for(const h of [17,18,19,20,21])v+=Math.pow(mzP(M.w,mzX(1,h*60,L,'revision',1)),2)*L;if(v>bv){bv=v;best=L}}return best}
+function mzCap(M,dow){const z=MZ();if(z.cfg.cap!=='auto')return +z.cfg.cap;const base=M.cap||90;return dow>=5?Math.round(base*1.3/5)*5:base}
+/* ---------- fenêtres de travail à la maison ---------- */
+function mzWindow(d){const z=MZ(),dow=dayIdx(d);if(z.cfg.rest.includes(dow))return null;
+  const cls=dow<6?state.classes.filter(c=>+c.day===dow):[];const end=cls.length?Math.max(...cls.map(c=>hm(c.end))):0;
+  let from=z.cfg.from==='auto'?(end?end+90:15*60):hm(z.cfg.from);if(z.cfg.from==='auto')from=Math.max(from,14*60);
+  const bed=hm(z.cfg.bed);if(bed-from<25)return null;
+  const busy=[[hm(z.cfg.dinS),hm(z.cfg.dinE)]];z.busy.filter(b=>+b.day===dow).forEach(b=>busy.push([hm(b.start),hm(b.end)]));
+  cls.forEach(c=>busy.push([hm(c.start),hm(c.end)]));
+  return{from,bed,busy,schoolEnd:end}}
+function mzSubjFromText(txt){const n=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const t=n(txt);
+  const hit=(state.subjects||[]).filter(s=>s.name&&t.includes(n(s.name))).sort((a,b)=>b.name.length-a.name.length)[0];return hit?hit.id:''}
+/* ---------- ce qu'il faut faire cette semaine ---------- */
+function mzNeeds(){const t=today(),ti=iso(t),N=[],dd=ds=>Math.round((parse(ds)-t)/864e5);
+  state.tasks.filter(k=>!k.done).forEach(k=>{if(k.due){const n=dd(k.due);if(n<1||n>10)return;
+      N.push({key:'t:'+k.id,sid:k.subjectId||'',kind:'devoir',topic:k.title,last:iso(addDays(parse(k.due),-1)),prio:100-8*n,blocks:/expos|projet|dossier|rapport|m[ée]moire/i.test(k.title)?2:1})}
+    else N.push({key:'t:'+k.id,sid:k.subjectId||'',kind:'devoir',topic:k.title,last:iso(addDays(t,6)),prio:40,blocks:1})});
+  (state.milestones||[]).forEach(m=>{if(!m.date)return;const n=dd(m.date);if(n<1||n>10)return;
+    N.push({key:'m:'+(m.id||m.date+m.title),sid:m.subjectId||mzSubjFromText(m.title),kind:'controle',topic:'Préparer : '+m.title,last:iso(addDays(parse(m.date),-1)),prio:92-6*n,blocks:/examen|compo|bac|\bbt\b|blanc/i.test(m.title)?3:2})});
+  (typeof dueCourses==='function'?dueCourses():[]).slice(0,4).forEach(c=>N.push({key:'c:'+c.id,sid:c.subjectId||'',kind:'revoir',topic:c.title,last:iso(addDays(t,2)),prio:60,blocks:1,courseId:c.id}));
+  for(let i=1;i<=6;i++){const d=addDays(t,i),dow=dayIdx(d);if(dow>5)continue;const cls=state.classes.filter(c=>+c.day===dow);if(!cls.length)continue;
+    const mins={};cls.forEach(c=>mins[c.subjectId]=(mins[c.subjectId]||0)+hm(c.end)-hm(c.start));const sid=Object.keys(mins).sort((a,b)=>mins[b]-mins[a])[0];
+    const prev=iso(addDays(d,-1));N.push({key:'p:'+iso(d),sid,kind:'preparer',topic:'Le cours de '+DAYS7[dow].toLowerCase(),first:prev,last:prev,prio:25,blocks:1})}
+  const g={};(state.grades||[]).forEach(x=>{const v=+x.value/(+x.outOf||20)*20;if(!isFinite(v))return;(g[x.subjectId]=g[x.subjectId]||[]).push(v)});
+  const weak=Object.entries(g).map(([s,a])=>[s,a.reduce((p,v)=>p+v,0)/a.length]).filter(([,v])=>v<12).sort((a,b)=>a[1]-b[1]);
+  weak.slice(0,2).forEach(([s,v],i)=>N.push({key:'w:'+s+':'+iso(weekStart(t)),sid:s,kind:'revision',topic:`Remonter ta moyenne (${frN(v,1)}/20)`,last:iso(addDays(t,6)),prio:15-i,blocks:2}));
+  return N.sort((a,b)=>b.prio-a.prio)}
+/* ---------- le planificateur ---------- */
+function mzPlan(){const z=MZ(),M=mzModel(),L=mzLen(M),t=today(),ti=iso(t),now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  /* on garde : le passé, ce qui est fait ou refusé ; on recalcule le reste */
+  state.sessions=state.sessions.filter(s=>!(s.auto&&!s.done&&!s.skip&&(s.date>ti||(s.date===ti&&hm(s.start)>nm))));
+  const days=[];for(let i=0;i<7;i++){const d=addDays(t,i),w=mzWindow(d);if(!w)continue;const ds=iso(d);
+    const occ=w.busy.slice();state.sessions.filter(s=>s.date===ds&&s.start).forEach(s=>occ.push([hm(s.start),hm(s.start)+(+s.dur||45)+10]));
+    let from=w.from;if(i===0)from=Math.max(from,Math.ceil((nm+10)/15)*15);
+    const used=state.sessions.filter(s=>s.date===ds&&s.auto&&!s.skip).reduce((a,s)=>a+(+s.dur||0),0);
+    const ord=state.sessions.filter(s=>s.date===ds&&s.auto&&!s.skip).length;
+    days.push({d,ds,dow:dayIdx(d),i,from,bed:w.bed,occ,cap:mzCap(M,dayIdx(d)),used,ord,subj:new Set(state.sessions.filter(s=>s.date===ds).map(s=>s.subjectId))})}
+  const free=(D,s,e)=>s>=D.from&&e<=D.bed&&!D.occ.some(([a,b])=>s<b&&e>a);
+  const unplaced=[];
+  for(const n of mzNeeds()){
+    const have=state.sessions.filter(s=>s.auto&&s.need===n.key&&!s.skip).length;
+    for(let b=have;b<n.blocks;b++){let best=null;
+      for(const D of days){if(D.ds>n.last||(n.first&&D.ds<n.first))continue;if(D.used+L>D.cap)continue;
+        for(let s=Math.ceil(D.from/15)*15;s+L<=D.bed;s+=15){if(!free(D,s,s+L))continue;
+          let sc=mzP(M.w,mzX(D.dow,s,L,n.kind,D.ord+1));
+          if(n.kind==='devoir'||n.kind==='controle')sc-=.03*D.i;
+          if(D.subj.has(n.sid))sc-=.15;
+          if(!best||sc>best.sc)best={D,s,sc}}}
+      if(!best){unplaced.push(n.topic);break}
+      const {D,s}=best,id=uid();
+      state.sessions.push({id,date:D.ds,start:fmtHM(s),dur:L,subjectId:n.sid,topic:n.topic,done:false,auto:true,kind:n.kind,need:n.key,ord:D.ord+1,p:Math.round(best.sc*100)});
+      D.occ.push([s,s+L+10]);D.used+=L;D.ord++;D.subj.add(n.sid)}}
+  z.unplaced=[...new Set(unplaced)];z.lastGen=ti;z.sig=mzSig_();save()}
+function mzSig_(){const z=MZ(),dc=typeof dueCourses==='function'?dueCourses().map(c=>c.id).join(','):'';
+  return JSON.stringify([iso(today()),state.tasks.map(k=>[k.id,k.due,k.done,k.subjectId]),(state.milestones||[]).map(m=>[m.date,m.title]),state.classes.map(c=>[c.day,c.start,c.end,c.subjectId]),z.busy,z.cfg,dc,(state.grades||[]).length])}
+function mzEnsure(){const z=MZ();if(z.sig!==mzSig_())mzPlan()}
+function mzUnresolved(){const t=iso(today()),lim=iso(addDays(today(),-4)),now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  return state.sessions.filter(s=>s.auto&&!s.done&&!s.skip&&s.date>=lim&&(s.date<t||(s.date===t&&hm(s.start)+(+s.dur||30)<=nm))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))}
+/* ---------- écran ---------- */
+function mzItem(s,opts={}){const k=MZ_KINDS[s.kind]||['📚','Révision'],e=hm(s.start)+(+s.dur||30),c=subj(s.subjectId);
+  return `<li class="mzitem ${s.done?'is-done':''} ${s.skip?'is-skip':''}"><span class="mztime">${s.start}<small>${fmtHM(e)}</small></span><span class="chip" style="background:${c.color}"></span><div class="grow"><div class="t">${esc(c.name)} <span class="mzkind">${k[0]} ${k[1]}</span></div><div class="meta">${esc(s.topic||'')} · ${s.dur} min</div>
+  ${s.done?`<div class="mzst ok">✓ Fait</div>`:s.skip?`<div class="mzst no">⏭ Pas fait</div>`:''}</div>
+  <div class="mzbtns">${s.done||s.skip?`<button class="btn ghost mzsm" data-act="mz-undo" data-id="${s.id}">Annuler</button>`:`<button class="btn mzsm" data-act="mz-done" data-id="${s.id}" aria-label="Fait : ${esc(c.name)} à ${s.start}">✓ Fait</button><button class="btn ghost mzsm" data-act="mz-skip" data-id="${s.id}">${opts.past?'Pas fait':'Pas maintenant'}</button>`}</div></li>`}
+function vMaison(){mzEnsure();const z=MZ(),M=mzModel(),t=today(),ti=iso(t),L=mzLen(M);
+  const auto=state.sessions.filter(s=>s.auto&&s.start);const todayList=auto.filter(s=>s.date===ti).sort((a,b)=>a.start.localeCompare(b.start));
+  const un=mzUnresolved().filter(s=>s.date<ti||true).filter(s=>!todayList.includes(s)||s.date<ti);const w0=mzWindow(t);
+  const byH=[16,17,18,19,20,21,22].map(h=>[h,mzP(M.w,mzX(dayIdx(t),h*60,L,'revision',1))]);const top=byH.slice().sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const learning=M.n<6;
+  let h=`<h2>🏠 Planning maison</h2><p class="sub">Ton travail à la maison, calé sur ton emploi du temps de l'école, tes devoirs, tes contrôles et les cours à revoir. Il se refait tout seul quand quelque chose change.</p>
+  <div class="mzai"><span class="mzbrain" aria-hidden="true">🧠</span><div class="grow"><b>IA locale ${z.cfg.adapt?'active':'en pause'}</b><small>${learning?`Elle apprend encore (${M.n} séance${M.n>1?'s':''} confirmée${M.n>1?'s':''}). Dis « Fait » ou « Pas fait » après chaque séance.`:`Entraînée sur ${M.n} séances, sur ton téléphone, sans Internet.`}</small></div></div>`;
+  const unp=un.filter(s=>s.date<ti||hm(s.start)+(+s.dur||30)<=new Date().getHours()*60+new Date().getMinutes());
+  if(unp.length)h+=`<section class="panel mzask"><h3>Tu les as faites ?</h3><p class="meta" style="margin-top:0">Ta réponse entraîne l'IA : elle apprend tes vraies habitudes.</p><ul class="list">${unp.slice(0,5).map(s=>mzItem(s,{past:true}).replace('<span class="mztime">',`<span class="mztime"><em>${s.date===ti?"Aujourd'hui":fmtDate(s.date)}</em>`)).join('')}</ul></section>`;
+  const fut=todayList.filter(s=>!unp.includes(s));
+  h+=`<section class="panel"><h3>${new Date().getHours()<14?"Aujourd'hui":'Ce soir'}</h3>${fut.length?`<ul class="list mzlist">${fut.map(s=>mzItem(s)).join('')}</ul><p class="meta">Total prévu : ${fut.reduce((a,s)=>a+(+s.dur||0),0)} min · pause de 10 min entre les séances.</p>`:`<p class="empty">${!w0?(z.cfg.rest.includes(dayIdx(t))?"Jour de repos : profite, tu l'as mérité !":"Pas de temps libre aujourd'hui selon tes réglages."):state.sessions.some(s=>s.auto&&s.date===ti&&s.done)?'Tout est fait pour aujourd\'hui. Bravo !':'Rien de prévu aujourd\'hui : tu es à jour. Profite, ou lance une révision libre.'}</p>`}</section>`;
+  const nextDays=[];for(let i=1;i<7;i++){const d=addDays(t,i),ds=iso(d),list=auto.filter(s=>s.date===ds).sort((a,b)=>a.start.localeCompare(b.start));nextDays.push({d,ds,list})}
+  h+=`<section class="panel"><h3>Les 6 prochains jours</h3><div class="mzdays">${nextDays.map(({d,ds,list})=>`<details class="mzday"${list.length?'':' '}><summary><b>${DAYS7[dayIdx(d)]}</b> <span class="meta">${fmtDate(ds)}</span><span class="mzsum">${list.length?list.length+' séance'+(list.length>1?'s':'')+' · '+list.reduce((a,s)=>a+(+s.dur||0),0)+' min':(z.cfg.rest.includes(dayIdx(d))?'Repos':'Libre')}</span></summary>${list.length?`<ul class="list">${list.map(s=>mzItem(s)).join('')}</ul>`:''}</details>`).join('')}</div>
+  ${z.unplaced.length?`<p class="info mzwarn">⚠ Pas assez de temps libre avant l'échéance pour : ${z.unplaced.map(esc).join(' ; ')}. Libère un créneau ou augmente la charge par soir dans les réglages.</p>`:''}</section>`;
+  h+=`<section class="panel"><h3>🧠 Ce que l'IA a appris</h3>
+   <p class="meta" style="margin-top:0">${learning?'Pour l\'instant, elle part de réglages de départ (le soir entre 18 h et 21 h, séances courtes). Après quelques séances confirmées, elle s\'adapte à toi.':'Elle a appris à partir de ce que tu as vraiment fait, et elle place tes séances là où tu as le plus de chances de les faire.'}</p>
+   <div class="mzlearn"><div class="mzstat"><b>${top.map(([h])=>h+' h').join(', ')}</b><span>tes meilleurs créneaux</span></div><div class="mzstat"><b>${L} min</b><span>durée de séance idéale${z.cfg.len!=='auto'?' (fixée)':''}</span></div><div class="mzstat"><b>${mzCap(M,dayIdx(t))} min</b><span>charge pour ce soir${z.cfg.cap!=='auto'?' (fixée)':''}</span></div><div class="mzstat"><b>${M.acc!=null?Math.round(M.acc*100)+' %':'—'}</b><span>${M.acc!=null?'de prédictions justes':'fiabilité : dès 12 séances'}</span></div></div>
+   <div class="mzbars" role="img" aria-label="Chances de faire une séance selon l'heure : ${byH.map(([h,p])=>h+' h '+Math.round(p*100)+' %').join(', ')}">${byH.map(([h,p])=>`<div class="mzbar"><i style="height:${Math.round(p*100)}%"></i><b>${Math.round(p*100)}%</b><span>${h} h</span></div>`).join('')}</div>
+   <p class="meta">Chances que tu fasses une séance de ${L} min, selon l'heure (aujourd'hui).</p>
+   <div class="row wrap" style="gap:8px;margin-top:8px"><button class="btn" data-act="mz-regen">Recalculer le planning</button><label class="mzchk"><input type="checkbox" data-mz="adapt" ${z.cfg.adapt?'checked':''}> Laisser l'IA adapter le planning</label>${M.n?`<button class="btn ghost" data-act="mz-forget">Effacer ce qu'elle a appris</button>`:''}</div></section>`;
+  const opt=(v,cur,l)=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${l}</option>`;
+  h+=`<section class="panel"><details class="mzset"><summary><b>⚙️ Réglages du planning</b></summary>
+   <div class="acform2" style="margin-top:12px">
+    <label>Je peux réviser à partir de<select data-mz="from">${opt('auto',z.cfg.from,'Automatique (1 h 30 après les cours)')}${['14:00','15:00','16:00','16:30','17:00','17:30','18:00','19:00'].map(v=>opt(v,z.cfg.from,v.replace(':',' h '))).join('')}</select></label>
+    <label>Je me couche vers<select data-mz="bed">${['21:00','21:30','22:00','22:30','23:00'].map(v=>opt(v,z.cfg.bed,v.replace(':',' h '))).join('')}</select></label>
+    <div class="row" style="gap:8px"><label style="flex:1">Repas du soir : début<input type="time" data-mz="dinS" value="${z.cfg.dinS}"></label><label style="flex:1">fin<input type="time" data-mz="dinE" value="${z.cfg.dinE}"></label></div>
+    <label>Durée d'une séance<select data-mz="len">${opt('auto',z.cfg.len,'Choisie par l\'IA')}${MZ_LENS.map(v=>opt(v,z.cfg.len,v+' min')).join('')}</select></label>
+    <label>Charge maximale par soir<select data-mz="cap">${opt('auto',z.cfg.cap,'Apprise par l\'IA')}${[45,60,90,120,150].map(v=>opt(v,z.cfg.cap,v+' min')).join('')}</select></label>
+    <fieldset class="mzrest"><legend>Jours de repos</legend>${DAYS7.map((d,i)=>`<label class="mzchk"><input type="checkbox" data-mzrest="${i}" ${z.cfg.rest.includes(i)?'checked':''}> ${d}</label>`).join('')}</fieldset>
+   </div>
+   <h4 style="margin:16px 0 8px">Mes activités fixes (sport, travail à la maison, église…)</h4>
+   ${z.busy.length?`<ul class="list">${z.busy.map(b=>`<li class="item"><div class="grow"><div class="t">${esc(b.label||'Activité')}</div><div class="meta">${DAYS7[+b.day]} · ${b.start}–${b.end}</div></div><button class="x" data-act="mz-busydel" data-id="${b.id}" aria-label="Supprimer ${esc(b.label||'activité')}">×</button></li>`).join('')}</ul>`:'<p class="empty">Aucune. Ajoute-les : le planning ne mettra jamais de révision à ce moment-là.</p>'}
+   <form class="add" data-form="mz-busy"><select name="day" aria-label="Jour">${DAYS7.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select><input type="time" name="start" value="17:00" aria-label="Début"><input type="time" name="end" value="18:00" aria-label="Fin"><input type="text" name="label" placeholder="Ex. foot, aider à la maison" aria-label="Activité"><button class="btn">Ajouter</button></form>
+  </details></section>`;
+  return h}
+/* ---------- carte sur Aujourd'hui ---------- */
+function mzTodayCard(){const t=iso(today()),nm=new Date().getHours()*60+new Date().getMinutes();
+  const list=state.sessions.filter(s=>s.auto&&s.date===t&&s.start).sort((a,b)=>a.start.localeCompare(b.start));const next=list.find(s=>!s.done&&!s.skip&&hm(s.start)+(+s.dur||30)>nm);
+  const done=list.filter(s=>s.done).length,un=mzUnresolved().length;
+  return `<section class="panel mzcard" id="mzCard"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">🏠 Ce soir à la maison</h3><span class="meta">${done}/${list.length} fait${done>1?'es':''}</span></div>
+   ${next?`<p style="margin:8px 0 4px"><b>${next.start}</b> · ${esc(subj(next.subjectId).name)} — ${esc(next.topic||'')} (${next.dur} min)</p>`:list.length&&done===list.length?'<p style="margin:8px 0 4px">Tout est fait pour aujourd\'hui. Bravo !</p>':`<p class="meta" style="margin:8px 0 4px">Rien de prévu ce soir.</p>`}
+   ${un?`<p class="meta" style="margin:0 0 4px">${un} séance${un>1?'s':''} à confirmer (Fait / Pas fait).</p>`:''}
+   <button class="btn ghost" data-nav="maison" style="margin-top:6px">Voir mon planning</button></section>`}
+/* ---------- actions ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="mz-"]');if(!b)return;const a=b.dataset.act,s=b.dataset.id&&state.sessions.find(x=>x.id===b.dataset.id),z=MZ();
+  if(a==='mz-done'&&s){s.done=true;s.skip=false;save();const left=state.sessions.filter(x=>x.auto&&x.date===s.date&&!x.done&&!x.skip).length;toast(left?`Bravo, +${s.dur} min d'étude !`:'Tout est fait pour cette journée, bravo !');if(!left&&typeof celebrate==='function')celebrate();render();return}
+  if(a==='mz-skip'&&s){s.skip=true;s.done=false;save();mzPlan();toast("Noté. Je replace cette séance à un meilleur moment.");render();return}
+  if(a==='mz-undo'&&s){s.done=false;s.skip=false;save();render();return}
+  if(a==='mz-regen'){mzPlan();toast('Planning recalculé.');render();return}
+  if(a==='mz-forget'){if(!confirm("Effacer ce que l'IA a appris ? Elle repartira des réglages de départ. Tes séances restent dans ton historique."))return;z.cfg.forget=iso(addDays(today(),1));mzModelCache=null;mzPlan();toast("C'est fait : l'IA repart de zéro.");render();return}
+  if(a==='mz-busydel'){z.busy=z.busy.filter(x=>x.id!==b.dataset.id);mzPlan();render();return}});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset)return;const z=MZ();
+  if(t.dataset.mz){const k=t.dataset.mz;if((k==='dinS'||k==='dinE')&&!/^\d\d:\d\d$/.test(t.value))return;z.cfg[k]=t.type==='checkbox'?t.checked:t.value;mzModelCache=null;mzPlan();render();return}
+  if(t.dataset.mzrest!==undefined){const i=+t.dataset.mzrest;z.cfg.rest=t.checked?[...new Set([...z.cfg.rest,i])]:z.cfg.rest.filter(x=>x!==i);mzPlan();render()}});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||f.dataset.form!=='mz-busy')return;e.preventDefault();e.stopImmediatePropagation();const d=Object.fromEntries(new FormData(f)),z=MZ();
+  if(!d.start||!d.end||hm(d.end)<=hm(d.start)){toast("L'heure de fin doit être après l'heure de début.");return}
+  z.busy.push({id:uid(),day:+d.day,start:d.start,end:d.end,label:String(d.label||'').trim().slice(0,40)||'Activité'});mzPlan();toast('Activité ajoutée : le planning en tient compte.');render()},true);
+/* ---------- branchements ---------- */
+const _render55=render;
+render=function(){if(['today','maison','org','study'].includes(tab))try{mzEnsure()}catch(err){console.warn(err)}
+  _render55();
+  if(tab==='today'&&!document.getElementById('mzCard')){const m=document.getElementById('main'),first=m&&m.querySelector('.nowcard');const html=mzTodayCard();if(first)first.insertAdjacentHTML('afterend',html);else if(m){const h2=m.querySelector('h2');h2?h2.insertAdjacentHTML('afterend',html):m.insertAdjacentHTML('afterbegin',html)}}
+  if(tab==='week'&&!document.getElementById('mzWeekBtn')){const r=document.querySelector('#main [data-act="tt-photo"]');if(r)r.insertAdjacentHTML('afterend',`<button class="btn ghost" id="mzWeekBtn" data-nav="maison">🏠 Mon planning maison</button>`)}};
 
 render();
 initLocal().then(initBackup).then(()=>scheduleReminders().catch(()=>{}));
