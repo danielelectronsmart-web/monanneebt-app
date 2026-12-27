@@ -111,7 +111,7 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - name: Installer Capacitor et les plugins
         run: |
-          npm install --save --omit=dev --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android @capacitor/filesystem @capacitor/share @capacitor/local-notifications @capacitor-community/text-to-speech
+          npm install --save --omit=dev --legacy-peer-deps @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/filesystem@^8 @capacitor/share@^8 @capacitor/local-notifications@^8 @capacitor-community/text-to-speech@^8
       - name: Créer le projet Android
         run: |
           npx cap add android
